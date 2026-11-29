@@ -1,6 +1,6 @@
 # Orquestacion con Apache Airflow (Py321)
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.14-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Dev Container](https://img.shields.io/badge/Dev-Container-0078D7?style=for-the-badge&logo=docker&logoColor=white)](https://containers.dev/)
 [![License](https://img.shields.io/badge/License-CC--BY%204.0-blue.svg?style=for-the-badge)](LICENSE)
 [![Apache Airflow](https://img.shields.io/badge/Orquestador-Apache%20Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white)](https://airflow.apache.org/)
@@ -72,8 +72,8 @@ En *VS Code*, abre el proyecto y selecciona **"Reopen in Container"**.
 
 El contenedor incluye:
 
-- Python 3.11
-- Apache Airflow 3.1.7
+- Python 3.14
+- Apache Airflow 3.4.0
 - Provider de SQLite
 - *JupyterLab* y el kernel de *Python*
 
@@ -95,7 +95,7 @@ python -m venv venv
 source venv/bin/activate  # En Windows: venv\Scripts\activate
 
 # Instalar dependencias con constraints
-pip install -r requirements.txt --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.1.7/constraints-3.11.txt"
+pip install -r requirements.txt --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.14.txt"
 
 # Iniciar Jupyter
 jupyter lab
