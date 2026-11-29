@@ -108,7 +108,8 @@ airflow standalone
 ```
 
 La UI estara disponible en `http://localhost:8080` y la contrasena del usuario
-admin se guarda en `~/airflow/standalone_admin_password.txt`.
+admin se guarda en `~/airflow/simple_auth_manager_passwords.json.generated`
+(gestor de autenticacion simple, predeterminado en Airflow 3).
 
 ## 📖 Recursos Adicionales
 
