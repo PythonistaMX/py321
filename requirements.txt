@@ -1,10 +1,10 @@
-# Entorno del curso py321 (Python 3.11, Apache Airflow 3.1.7).
+# Entorno del curso py321 (Python 3.14, Apache Airflow 3.4.0; Airflow 3.4 no admite 3.15).
 # Las versiones coinciden con las constraints oficiales de Airflow:
-# https://raw.githubusercontent.com/apache/airflow/constraints-3.1.7/constraints-3.11.txt
+# https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.14.txt
 # Instálalas con: pip install -r requirements.txt --constraint <esa URL>
-apache-airflow==3.1.7
-apache-airflow-providers-sqlite==4.2.1
+apache-airflow==3.4.0
+apache-airflow-providers-sqlite==4.3.4
 jupyterlab==4.6.6
-ipykernel==7.1.0
-nbformat==5.10.4
-nbclient==0.10.4
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0

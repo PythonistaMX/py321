@@ -16,19 +16,23 @@ permissions:
 jobs:
   validar:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
     timeout-minutes: 10
     env:
-      CONSTRAINTS: https://raw.githubusercontent.com/apache/airflow/constraints-3.1.7/constraints-3.11.txt
+      CONSTRAINTS: https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-${{ matrix.python-version }}.txt
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Configurar Python 3.11
+      - name: Configurar Python ${{ matrix.python-version }}
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: requirements.txt
 
@@ -91,9 +95,12 @@ jobs:
           python - <<'PY'
           import sys
 
-          from airflow.models.dagbag import DagBag
+          import airflow.example_dags
+          from airflow.dag_processing.dagbag import DagBag
 
-          bag = DagBag(include_examples=True, collect_dags=True)
+          # Airflow 3.4 quito include_examples de DagBag: los DAG de ejemplo son
+          # un bundle propio, asi que se parsea su carpeta de forma explicita.
+          bag = DagBag(dag_folder=airflow.example_dags.__path__[0], collect_dags=True)
           print(f"[HUMO] DAG parseados: {len(bag.dags)}")
           if bag.import_errors:
               print(f"[HUMO] Errores de importación: {len(bag.import_errors)}")
@@ -104,3 +111,8 @@ jobs:
               sys.exit("[HUMO] No se parseó ningún DAG de ejemplo.")
           print("[OK] Airflow migró la base SQLite y DagBag cargó los DAG de ejemplo.")
           PY
+          # Ejecucion corta que termina sola (la misma forma del cuaderno 04).
+          airflow dags test example_bash_operator 2026-01-01 > "$RUNNER_TEMP/dags_test.log" 2>&1 \
+            || { tail -n 40 "$RUNNER_TEMP/dags_test.log"; exit 1; }
+          grep -q "Dag run in success state" "$RUNNER_TEMP/dags_test.log"
+          echo "[OK] airflow dags test example_bash_operator terminó en success."
