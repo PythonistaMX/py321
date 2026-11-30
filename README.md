@@ -33,7 +33,7 @@ de Dev Containers.
 |---|---|---|
 | Py301 | Fundamentos de Python para Ingenieria y Analitica de Datos | ✅ Curso previo |
 | Py321 | Orquestacion con Apache Airflow | 📍 Este curso |
-| Py601 | Ingeniería de datos con PySpark | 🔜 Proximamente |
+| Py601 | PySpark para ingeniería de datos: de DataFrames a Spark SQL | 🔜 Proximamente |
 | Py341 | Pipelines batch y streaming con Apache Beam | 🔜 Proximamente |
 | Py351 | Streaming con Python (RabbitMQ y Kafka) | 🔜 Proximamente |
 | Py361 | Data Apps: Streamlit, Dash y FastAPI | 🔜 Proximamente |
