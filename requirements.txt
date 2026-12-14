@@ -4,7 +4,7 @@
 # Instálalas con: pip install -r requirements.txt --constraint <esa URL>
 apache-airflow==3.4.0
 apache-airflow-providers-sqlite==4.3.4
-jupyterlab==4.6.6
+jupyterlab==4.6.7
 ipykernel==7.4.0
 nbformat==5.11.1
 nbclient==0.11.0
